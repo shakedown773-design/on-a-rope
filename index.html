@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10251c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="On A Rope">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="stylesheet" href="./style.css">
+<title>On A Rope</title>
+</head>
+<body>
+<header><img src="./icon-192.png" alt=""><span>ON A ROPE</span><a href="#saved">Saved swings</a></header>
+<main>
+<section class="intro">
+<p class="eyebrow">GOLF SWING REVIEW</p>
+<h1>See your shot.<br><em>Dial in your swing.</em></h1>
+<p>Film down the target line with your iPhone steady and your full body, the ball, and the flight in frame.</p>
+<div class="row"><button id="camera" class="primary">Record swing</button><button id="import">Import video</button></div>
+<input id="capture" type="file" accept="video/*" capture="environment" hidden>
+<input id="file" type="file" accept="video/*" hidden>
+<p id="status" role="status"></p>
+</section>
+<section id="cameraPanel" class="card" hidden>
+<video id="preview" autoplay muted playsinline></video>
+<div class="row"><button class="primary" id="start">Start 5-second countdown</button><button id="cancel">Close camera</button></div>
+<p id="countdown" role="status"></p>
+</section>
+<section id="review" class="card" hidden>
+<h2>Swing replay</h2>
+<div class="stage" id="stage"><video id="video" playsinline preload="metadata"></video><canvas id="overlay" aria-hidden="true"></canvas></div>
+<label for="timeline" class="time"><span>Replay position</span><output id="clock"></output></label>
+<input id="timeline" type="range" min="0" value="0" step=".001">
+<div class="row"><button id="play">Play</button><button id="back" aria-label="Back 33 milliseconds">−33 ms</button><button id="next" aria-label="Forward 33 milliseconds">+33 ms</button><select id="speed" aria-label="Replay speed"><option value="1">1×</option><option value=".5">½× slow motion</option><option value=".25">¼× slow motion</option></select></div>
+<div class="block"><h3>Ball tracer</h3><p>Pause near impact and tap the ball, then advance and tap it again as it flies. The dashed line connects your marks.</p>
+<div class="row"><button id="trace" aria-pressed="false">Mark ball</button><button id="target" aria-pressed="false">Mark target</button><button id="undo">Undo ball mark</button></div><p id="traceInfo" role="status"></p></div>
+<div class="block"><h3>Swing analysis</h3><p>Scrub to each moment and mark it to get a tempo read and a cue for your next swing.</p>
+<div class="row" id="phases"><button data-phase="takeaway">Set takeaway</button><button data-phase="top">Set top</button><button data-phase="impact">Set impact</button></div>
+<div id="feedback" aria-live="polite"></div></div>
+<div class="row"><button class="primary" id="save">Save swing</button><span id="saveStatus" role="status"></span></div>
+</section>
+<section id="saved" class="card"><h2>Saved swings</h2><p id="empty">Your saved clips stay on this device.</p><div id="library"></div></section>
+</main>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
